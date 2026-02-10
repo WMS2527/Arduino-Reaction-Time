@@ -1,0 +1,32 @@
+// WORK IN PROGRESS
+
+// Reaction Time Game
+
+// The LED will turn on at a random time after the program is started.
+// Once the LED turns on, a timer will begin.
+// The timer will stop once the button is pressed.
+// Pressing the button will display how long the timer ran for.
+
+// This code allows a button to act as a switch (Toggles an LED on/off)
+
+#define LED_PIN 8
+#define BUTTON_PIN 7
+
+byte lastButtonState = LOW;
+byte ledState = LOW;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT);
+}
+
+void loop() {
+  byte buttonState = digitalRead(BUTTON_PIN);
+  if (buttonState != lastButtonState) {
+    lastButtonState = buttonState;
+    if (buttonState == LOW) {
+      ledState = (ledState == HIGH) ? LOW: HIGH;
+      digitalWrite(LED_PIN, ledState);
+    }
+  }
+}
